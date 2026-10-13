@@ -1,4 +1,4 @@
-# Learning the Harness, Not the Verifier: Meta-Harnessing for Scientific Claim Verification
+# Narrowing the Human--LLM Gap in Multimodal Scientific Claim Verification through Meta-Harnessing
 
 ![SciVer meta-harness workflow](assets/sciver-code-meta-harness-workflow.png)
 
@@ -120,11 +120,11 @@ and normalization require a separate recipe, which has not been supplied.
 <details>
 <summary>Local dataset snapshots and checksums</summary>
 
-| File | Records | SHA-256 |
-| --- | ---: | --- |
-| `data/datasets/sciver-data-normalized/valset.json` | 1,000 | `14b3df825953edd59ff9306330f18d1625e47aa4b176a0494fd87710c298306b` |
-| `data/datasets/sciver-data-normalized/testset.json` | 2,000 | `d4a936a75973d692d0301c9b4320f7334c4224986cfe4fcb695f3c64725a05ec` |
-| `data/synthesis_dataset_normalized/synthesis_dataset.json` | 1,216 | `c01d869401affbe27ad276aecabffcd940955d1c96980d6d7395d704f90c87ab` |
+| File | Records |
+| --- | ---: |
+| `data/datasets/sciver-data-normalized/valset.json` | 1,000 |
+| `data/datasets/sciver-data-normalized/testset.json` | 2,000 |
+| `data/synthesis_dataset_normalized/synthesis_dataset.json` | 1,216 |
 
 | Normalization manifest | Schema | SHA-256 |
 | --- | --- | --- |
