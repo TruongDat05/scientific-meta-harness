@@ -1,0 +1,24 @@
+{
+  "title": "proposer_output_v1",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate_id", "parent_id", "hypothesis", "expected_trade_off", "evidence_refs", "source"],
+      "properties": {
+        "candidate_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
+        "parent_id": {"type": ["string", "null"]},
+        "hypothesis": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "expected_trade_off": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "evidence_refs": {"type": "array", "maxItems": 100, "items": {"type": "string"}},
+        "source": {"const": "candidate/harness.py"}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stop"],
+      "properties": {"stop": {"const": true}}
+    }
+  ]
+}

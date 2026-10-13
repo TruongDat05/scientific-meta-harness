@@ -1,0 +1,140 @@
+{
+  "protocol_id": "experiment1",
+  "schema_version": "sciver_meta_harness_protocol_v1",
+  "description": "Official validation SEARCH and held-out test FINAL; standardized request controls",
+  "provenance": {
+    "sciver_source_commit": "0a97282dec3f500e0b10d12ea4d3b3eaf19993e3",
+    "implementation_release": "publication-v1",
+    "reference_data_note": "Source records and referenced assets are hashed during preparation."
+  },
+  "candidate": {
+    "source_file": "harness.py",
+    "entry_symbol": "build_text_input",
+    "message_layouts": [
+      "images_then_text",
+      "text_then_images",
+      "interleaved",
+      "caption_before_each_image"
+    ],
+    "max_source_bytes": 200000,
+    "max_attempts": 3
+  },
+  "claim_types": [
+    "direct",
+    "analytical",
+    "parallel",
+    "sequential"
+  ],
+  "limits": {
+    "max_user_text_bytes": 400000,
+    "max_context_text_bytes": 400000,
+    "max_context_span_chars": 50000,
+    "max_context_spans": 200,
+    "max_selected_sections": 200
+  },
+  "context_buckets": [
+    {
+      "name": "small",
+      "min": 0,
+      "max": 10000
+    },
+    {
+      "name": "medium",
+      "min": 10000,
+      "max": 20000
+    },
+    {
+      "name": "large",
+      "min": 20000,
+      "max": 50000
+    },
+    {
+      "name": "xlarge",
+      "min": 50000,
+      "max": null
+    }
+  ],
+  "solver": {
+    "model": null,
+    "api_url_env": "API_URL",
+    "api_key_env": "API_KEY",
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 42,
+    "n": 1,
+    "stream": false,
+    "max_tokens": 8192,
+    "transport_max_attempts": 4,
+    "transport_initial_backoff": 1,
+    "transport_max_backoff": 30,
+    "transport_connect_timeout": 15,
+    "transport_read_timeout": 120,
+    "transport_max_response_bytes": 4000000,
+    "prompt_policy": "answer_only_v1",
+    "response_constraint": null
+  },
+  "parser": {
+    "version": "answer_parser_v1"
+  },
+  "split": {
+    "search_size": 1000,
+    "search_file": "valset.json",
+    "sample_identity_version": "sciver_sample_content_v1",
+    "paper_identity_version": "sciver_paper_reference_v1",
+    "split_schema_version": "external_dataset_membership_v1",
+    "allocation_algorithm": "external_search_multi_final_v1",
+    "dataset_role": "official_validation",
+    "seed": 42
+  },
+  "search": {
+    "min_iterations": 20,
+    "max_iterations": 40,
+    "patience": 8,
+    "patience_start_after": 20,
+    "max_evaluation_attempts_per_invocation": 3,
+    "solver_failure_after_retries": "no",
+    "stop_after_iterations": 10,
+    "max_proposer_infra_failures": 5
+  },
+  "ranking": {
+    "order": [
+      "macro_f1_desc",
+      "accuracy_desc",
+      "mean_context_chars_asc",
+      "p95_context_chars_asc",
+      "source_sha256_asc",
+      "candidate_id_asc"
+    ],
+    "patience_reset_metrics": [
+      "macro_f1",
+      "accuracy"
+    ],
+    "context_tolerance": null
+  },
+  "final": {
+    "frozen_count": 5,
+    "targets": {
+      "test": {
+        "record_file": "testset.json",
+        "record_count": 2000,
+        "dataset_role": "official_test"
+      }
+    }
+  },
+  "artifact_schema_versions": {
+    "run": "run_v1",
+    "split_manifest": "external_dataset_membership_v1",
+    "records": "records_v1",
+    "candidate": "candidate_v1",
+    "evaluation": "evaluation_v1",
+    "event": "event_v1",
+    "freeze": "freeze_v1",
+    "final": "final_target_v1"
+  },
+  "proposer": {
+    "protocol": "command_proposer_v1",
+    "instruction_version": 1,
+    "timeout_seconds": 300,
+    "max_output_bytes": 1000000
+  }
+}

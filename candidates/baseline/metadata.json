@@ -1,0 +1,13 @@
+{
+  "candidate_id": "baseline",
+  "parent_id": null,
+  "role": "immutable_baseline",
+  "iteration": 0,
+  "attempt": 0,
+  "description": "Canonical SciVer baseline with deterministic context construction and terminal-answer formatting.",
+  "protocol_id": "generic",
+  "source_file": "harness.py",
+  "entry_symbol": "build_text_input",
+  "hypothesis": "A fixed terminal-answer instruction improves parser reliability while preserving evidence context.",
+  "expected_trade_off": "Long-form reasoning can increase request and response length."
+}
