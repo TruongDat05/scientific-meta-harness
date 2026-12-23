@@ -1,0 +1,92 @@
+{
+  "bundle": "SySClaim full pipeline",
+  "integration_version": "0.1.0",
+  "date": "2026-12-22",
+  "original_modules": [
+    {
+      "file": "latex_paper_flattener.py",
+      "module_version": "2026.09.18-figure-safety.1",
+      "sha256": "5fd2f025975e8076166feebb6902a6a126c1a080c59710953b2c8bf262eec208",
+      "bytes": 143225,
+      "unchanged_from_saved_source": true,
+      "role": "original_stage_module",
+      "saved_revision": "7",
+      "saved_source_sha256": "5fd2f025975e8076166feebb6902a6a126c1a080c59710953b2c8bf262eec208",
+      "changes": []
+    },
+    {
+      "file": "latex_figure_table_extractor.py",
+      "module_version": "2026.09.20.1",
+      "sha256": "028cdda33d2ba138726ea996e2ccba789efbc90f5badafd51b473c8f2a350219",
+      "bytes": 75707,
+      "unchanged_from_saved_source": true,
+      "role": "original_stage_module",
+      "saved_revision": "10",
+      "saved_source_sha256": "028cdda33d2ba138726ea996e2ccba789efbc90f5badafd51b473c8f2a350219",
+      "changes": []
+    },
+    {
+      "file": "evidence_bundle_sampler.py",
+      "module_version": "1.0.0",
+      "sha256": "1285f6a2b7295f1269814c24ded947935ffa1f5b7f0b0871240319d57c7c6b35",
+      "bytes": 52964,
+      "unchanged_from_saved_source": true,
+      "role": "original_stage_module",
+      "saved_source_sha256": "1285f6a2b7295f1269814c24ded947935ffa1f5b7f0b0871240319d57c7c6b35",
+      "changes": []
+    },
+    {
+      "file": "factual_inventory_extractor.py",
+      "module_version": "1.6.0",
+      "sha256": "3f36ecf4e3228054c714f925403864ceff0a745b1c14ad010ee8c92cdab82137",
+      "bytes": 87624,
+      "unchanged_from_saved_source": true,
+      "role": "original_stage_module",
+      "saved_source_sha256": "3f36ecf4e3228054c714f925403864ceff0a745b1c14ad010ee8c92cdab82137",
+      "changes": []
+    },
+    {
+      "file": "entailed_claim_generator.py",
+      "module_version": "2.1.0",
+      "sha256": "76e68b44d189ca8753e59fba1c6cd0363b59056638a047cab8ebcd5600cc4455",
+      "bytes": 281897,
+      "unchanged_from_saved_source": false,
+      "role": "original_stage_module",
+      "saved_source_sha256": "94d5f24974209ee13c740c8afd3a2bdb1cde417e821ed065d14d5c76aa489559",
+      "changes": [
+        "module docstring: pipeline name"
+      ]
+    },
+    {
+      "file": "refuted_claim_generator.py",
+      "module_version": "4.4.0",
+      "sha256": "9816b54138cebcd2bb0b56488d4cafa729a3e50b11e627d916f5a610be72ff7f",
+      "bytes": 403964,
+      "unchanged_from_saved_source": true,
+      "role": "original_stage_module",
+      "saved_source_sha256": "9816b54138cebcd2bb0b56488d4cafa729a3e50b11e627d916f5a610be72ff7f",
+      "changes": []
+    }
+  ],
+  "integration_modules": [
+    {
+      "file": "sysclaim_pipeline.py",
+      "role": "new_integration_module",
+      "sha256": "5045e56dc8f1b1a0b840eff56ab0064082a2761d7491e1217fe9c5bdf711bb78",
+      "bytes": 11621
+    },
+    {
+      "file": "sysclaim_demo.py",
+      "role": "new_integration_module",
+      "sha256": "348fadf3ab5088808c07ca2361983a8cc99aca9623d6dd42c01273d322cfe386",
+      "bytes": 14942
+    },
+    {
+      "file": "sysclaim_tex_adapter.py",
+      "role": "new_integration_module",
+      "sha256": "33135030835a1a72e735e2ce125ef55b053fd12cd3a8b74445d4d06f99998513",
+      "bytes": 1742
+    }
+  ],
+  "note": "Stage algorithms and public function names are retained. Pipeline branding, integration imports, commands, environment variables, documentation, and sample sources use SySClaim. Integration helpers provide orchestration, local TeX adaptation, and a clearly marked scripted fixture. The example does not imply live inference or universal template compatibility."
+}

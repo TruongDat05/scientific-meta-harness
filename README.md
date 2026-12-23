@@ -1,4 +1,4 @@
-# Narrowing the Human--LLM Gap in Multimodal Scientific Claim Verification through Meta-Harnessing
+# SySClaim: A Pipeline and Dataset for Synthesizing Multimodal Scientific Claims
 
 ![SciVer meta-harness workflow](assets/sciver-code-meta-harness-workflow.png)
 
@@ -7,6 +7,22 @@ while keeping the verifier model fixed. Harnesses select paper context, construc
 prompts, and choose evidence layouts. Trusted code validates candidates, attaches
 images, and scores answers. SEARCH ranks candidates; freeze archives the selected
 harnesses and baseline for held-out FINAL evaluation.
+
+## SySClaim data generation
+
+The source-faithful SySClaim construction code is isolated in
+[`meta_harness/data_generation/`](meta_harness/data_generation/). It runs the
+six stages that turn a LaTeX paper project into multimodal scientific claim
+pairs: flattening, figure/table rendering, evidence-bundle sampling, factual
+inventory extraction, entailed-claim generation, and validated refuted-
+counterpart generation. The existing SciVer SEARCH/FINAL modules remain
+unchanged and are not coupled to this pipeline.
+
+The public dataset is available at
+[TruongDat05/SySClaim on Hugging Face](https://huggingface.co/datasets/TruongDat05/SySClaim).
+See the [data-generation README](meta_harness/data_generation/README.md) for
+the source manifest, algorithm documents, dependencies, live configuration,
+and the scripted fixture command.
 
 ## Quick Start
 
@@ -114,8 +130,11 @@ python scripts/normalize_sciver_dataset.py \
   --source /path/to/sciver-source --output /path/to/new-normalized-sciver
 ```
 
-Use that directory for the official-data paths below. Synthetic SEARCH generation
-and normalization require a separate recipe, which has not been supplied.
+Use that directory for the official-data paths below. The SySClaim construction
+pipeline is a separate, source-faithful data-generation path; it does not
+replace the normalized SciVer snapshots used by the existing experiment
+protocols. See the dedicated data-generation section above for its input,
+output, and provenance contract.
 
 <details>
 <summary>Local dataset snapshots and checksums</summary>
@@ -252,8 +271,10 @@ same FINAL or `retry-fallback` command to publish matching results.
 
 These commands execute the workflow. Reproducing the paper's reported results
 still requires the paper tables, exact proposer/backend configurations, released run
-bundles, and table-to-run mappings. Dataset revisions and synthetic generation
-provenance are also missing; local checksums identify only the snapshots above.
+bundles, and table-to-run mappings. The SySClaim construction source is now
+included with a source manifest. The exact generation configuration and upstream
+dataset revisions for the historical experiment snapshots remain unspecified;
+local checksums identify only the snapshots above.
 Remote inference may vary, and unresolved solver answers can be scored as `no`
 after bounded retries. The external proposer is trusted host code; evaluated
 candidates run in a networkless Bubblewrap sandbox.

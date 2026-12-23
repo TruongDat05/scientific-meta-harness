@@ -1,0 +1,36 @@
+\section{Results}
+\subsection{Accuracy and latency comparison}
+All measurements use protocol P on dataset D1.
+Table~\ref{tab:accuracy} reports test accuracy for methods A and B, while
+Table~\ref{tab:latency} reports the corresponding inference latency.
+The tables describe the same methods and evaluation protocol.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lc}
+\hline
+Method & Accuracy (\%) \\
+\hline
+A & 92.0 \\
+B & 88.0 \\
+\hline
+\end{tabular}
+\caption{Test accuracy for methods A and B under protocol P on dataset D1.
+Values are percentages.}
+\label{tab:accuracy}
+\end{table}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lc}
+\hline
+Method & Latency (ms) \\
+\hline
+A & 12.0 \\
+B & 18.0 \\
+\hline
+\end{tabular}
+\caption{Inference latency for methods A and B under protocol P on dataset D1.
+Values are milliseconds.}
+\label{tab:latency}
+\end{table}
