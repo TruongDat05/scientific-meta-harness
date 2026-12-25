@@ -2,7 +2,7 @@
 
 This is the verification report supplied with the original SySClaim bundle,
 not a report of this repository's integration checks. In this archived report,
-`SOURCE_MANIFEST.json` refers to `upstream_SOURCE_MANIFEST.json` here. Notebook,
+`SOURCE_MANIFEST.json` refers to `sysclaim/upstream_SOURCE_MANIFEST.json` here. Notebook,
 wheel, and pdfLaTeX checks below describe the upstream bundle only.
 
 Verified on 22 December 2026 with Python 3.12 on Linux. The integration version is `0.1.0`; original module versions and SHA-256 digests are recorded in `SOURCE_MANIFEST.json`.

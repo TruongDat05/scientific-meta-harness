@@ -311,7 +311,7 @@ __all__ = [
     "generate_entailed_claims",
     "generate_many_claim_sets",
 ]
-__version__ = "2.1.0"
+__version__ = "2.1.0+sysclaim.1"
 
 REASONING_TYPES = ("direct", "parallel", "sequential", "analytical")
 
@@ -4137,8 +4137,6 @@ def _evidence_packet(
         if source_id in attached_visual_ids:
             continue
         attached_visual_ids.append(source_id)
-        if source_id == omit_source_id or omit_all_images:
-            continue
         source = visual_map[source_id]
         raw, mime = _image_bytes(source["image_path"])
         locators = [item.get("locator") for item in plan["fact_snapshots"]
@@ -4158,7 +4156,7 @@ def _evidence_packet(
     text_sources: list[dict] = []
     remaining_chars = max_total_text_chars
     available_ids = [source_id for source_id in ordered_text_ids
-                     if source_id != omit_source_id and source_id in text_map]
+                     if source_id in text_map]
     for index, source_id in enumerate(available_ids):
         source = text_map[source_id]
         sources_left = len(available_ids) - index
@@ -4182,10 +4180,34 @@ def _evidence_packet(
         "claim": claim, "declared_reasoning_type": plan["reasoning_type"],
         "image_manifest": image_sources, "text_sources": text_sources,
         "domain_rule": plan.get("domain_rule"),
-        "removed_source_id": omit_source_id,
-        "all_images_removed": omit_all_images,
+        "removed_source_id": None,
+        "all_images_removed": False,
     }
+    if omit_source_id is not None or omit_all_images:
+        return _reduce_evidence_packet(
+            packet, images, omit_source_id=omit_source_id,
+            omit_all_images=omit_all_images)
     return packet, images
+
+
+def _reduce_evidence_packet(
+    packet: Mapping[str, Any], images: list[tuple[str, bytes, str]], *,
+    omit_source_id: str | None = None, omit_all_images: bool = False,
+) -> tuple[dict, list[tuple[str, bytes, str]]]:
+    """Remove evidence without reallocating excerpts or rereading image files."""
+    reduced = copy.deepcopy(packet)
+    retained_visuals = [
+        (source, image) for source, image in zip(packet["image_manifest"], images)
+        if not omit_all_images and source["source_id"] != omit_source_id
+    ]
+    reduced["image_manifest"] = [copy.deepcopy(source) for source, _ in retained_visuals]
+    reduced["text_sources"] = [
+        source for source in reduced["text_sources"]
+        if source["source_id"] != omit_source_id
+    ]
+    reduced["removed_source_id"] = omit_source_id
+    reduced["all_images_removed"] = omit_all_images
+    return reduced, [image for _, image in retained_visuals]
 
 
 def _enum(value: Any, allowed: set[str]) -> str:
@@ -4244,7 +4266,8 @@ def _verify_claim(
     if not (full_result["entailment"] == "yes" and
             full_result["visual_needed"] == "yes" and
             full_result["reasoning_type_valid"] == "yes" and
-            full_result["conflict"] == "no"):
+            full_result["conflict"] == "no" and
+            not full.get("unsupported_fragments")):
         validation["early_stop"] = "full_evidence"
         if tracker is not None:
             tracker.log("Full evidence verification failed; remaining ablations skipped.")
@@ -4294,10 +4317,8 @@ def _verify_claim(
         ablation_cache[cache_key] = (copy.deepcopy(result), stage)
         return result
 
-    text_packet, no_images = _evidence_packet(
-        plan, claim, visual_map, text_map, omit_all_images=True,
-        max_chars_per_source=max_chars_per_source,
-        max_total_text_chars=max_total_text_chars)
+    text_packet, no_images = _reduce_evidence_packet(
+        packet, images, omit_all_images=True)
     text_only_result = ablate(text_packet, no_images, "text_only_ablation")
     validation["text_only_ablation"] = text_only_result
     if tracker is not None:
@@ -4312,10 +4333,8 @@ def _verify_claim(
         for index, source_id in enumerate(substantive_sources):
             if tracker is not None:
                 tracker.log(f"Source ablation {index + 1}/{len(substantive_sources)} started.", level=2)
-            reduced_packet, reduced_images = _evidence_packet(
-                plan, claim, visual_map, text_map, omit_source_id=source_id,
-                max_chars_per_source=max_chars_per_source,
-                max_total_text_chars=max_total_text_chars)
+            reduced_packet, reduced_images = _reduce_evidence_packet(
+                packet, images, omit_source_id=source_id)
             ablation = ablate(reduced_packet, reduced_images, "source_ablation")
             validation["source_ablations"].append({"removed_source_id": source_id, **ablation})
             validation["skipped_source_ids"] = substantive_sources[index + 1:]

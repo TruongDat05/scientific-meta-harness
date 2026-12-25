@@ -1,8 +1,7 @@
-"""SySClaim's source-faithful multimodal scientific-claim data pipeline.
+"""SySClaim's multimodal scientific-claim data pipeline.
 
-This subpackage is intentionally independent from the SciVer meta-harness
-SEARCH/FINAL workflow.  It exposes the six SySClaim construction stages and
-the integration runner without changing the existing harness contracts.
+It exposes the six SySClaim construction stages and the runner that connects
+them.
 """
 
 from .factual_inventory_extractor import VLLMChatClient
@@ -35,4 +34,4 @@ __all__ = [
     "save_json",
 ]
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

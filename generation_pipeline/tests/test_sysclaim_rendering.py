@@ -11,7 +11,7 @@ import pytest
 
 
 REPO = Path(__file__).resolve().parents[1]
-PAPER = REPO / "meta_harness/data_generation/examples/toy_paper"
+PAPER = REPO / "sysclaim/examples/toy_paper"
 
 
 def test_scripted_cli_renders_and_validates_all_four_reasoning_types(tmp_path):
@@ -21,7 +21,7 @@ def test_scripted_cli_renders_and_validates_all_four_reasoning_types(tmp_path):
     before = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in PAPER.rglob("*.tex")}
     output = tmp_path / "run"
     completed = subprocess.run(
-        [sys.executable, "-m", "meta_harness.data_generation", str(PAPER),
+        [sys.executable, "-m", "sysclaim", str(PAPER),
          "--output", str(output), "--mode", "scripted_demo", "--engine", engine],
         cwd=REPO, capture_output=True, text=True, timeout=180,
     )

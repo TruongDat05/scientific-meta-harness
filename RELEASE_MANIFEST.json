@@ -1,0 +1,641 @@
+{
+  "schema_version": "sysclaim_release_reorganization_v1",
+  "source_release": "sysclaim-release-2026-12-23/sysclaim",
+  "baseline_git_commit": "243c51411f6e8d464df138e1bb9ba56e06c4b67d",
+  "original_harness_implementation_sha256": "3c48e09ebb013bf772e83496516bbe0dadf688f4893bdf68380fd50dbca6305c",
+  "harness_implementation_sha256": "0c954c56f28c7c7eac882bf28a87c233848316710af844d77ae0d68db516001b",
+  "data_policy": "Supplied release figures and wording retained; only the placeholder dataset URL was resolved. Local datasets and saved experiments were not modified.",
+  "harness_policy": "Frozen protocols, ranking, metric formulas, baseline and candidate contracts retained. Only solver transport acceptance was corrected; old run identities were not migrated.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "b9fa51e8da50d5bfde0fff10f54675db2af787ba16c35dd50da9702fe9fbb2cd",
+      "change_kind": "added_verification_or_development_support"
+    },
+    {
+      "path": "README.md",
+      "sha256": "f9d30d330acf75e6b916158ba9e0de6f6cde830e189f9f384a9409a9c9062c70",
+      "release_path": "README.md",
+      "release_sha256": "8cc87f21cb0f35ea12b2bb696c3a4a48a2b01e9f992ad824796832eaccb36f77",
+      "change_kind": "documentation_or_test_configuration"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "sha256": "7e77f1a08de31b046175e7e2cb3e5fd3802cef7fcc5a944a7fd2131f66e7780d",
+      "change_kind": "added_verification_or_development_support"
+    },
+    {
+      "path": "data/README.md",
+      "sha256": "28fa0381f3b3ca74fcc86770d7f8791f91205d5404b53c3de239ef217447732e",
+      "release_path": "data/README.md",
+      "release_sha256": "d7f67f5a1b4ed7714ad9285da72f7dc3f88051fb5db7d93a326c8d8c2161b2c5",
+      "change_kind": "documentation_or_test_configuration"
+    },
+    {
+      "path": "generation_pipeline/.gitignore",
+      "sha256": "9fe8176f83a014432a32a58a08ed03eaf3c5637268da0a4fd1f37e7772326d21",
+      "release_path": "generation_pipeline/.gitignore",
+      "release_sha256": "9fe8176f83a014432a32a58a08ed03eaf3c5637268da0a4fd1f37e7772326d21",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/README.md",
+      "sha256": "3b9f630cf3b3c5d76ac0f53a1a2c5fc247878f8e4056f2aae6285513df117748",
+      "release_path": "generation_pipeline/README.md",
+      "release_sha256": "4cc0a2f496ae6361cae17bbfe0ee1de6ebc131d22be853815653369faa2de8b8",
+      "change_kind": "documentation_or_test_configuration"
+    },
+    {
+      "path": "generation_pipeline/UPSTREAM_VERIFICATION.md",
+      "sha256": "702ea440d6951b864762b90f8e4a226c9f9f7e8233cdd26a7d6b2d1d8ba78d1b",
+      "release_path": "generation_pipeline/UPSTREAM_VERIFICATION.md",
+      "release_sha256": "702ea440d6951b864762b90f8e4a226c9f9f7e8233cdd26a7d6b2d1d8ba78d1b",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/VERIFICATION.md",
+      "sha256": "1aeb109c85a9665064dc5fa66028aef5da577b7d59a08252261fb47d960f01d5",
+      "release_path": "generation_pipeline/VERIFICATION.md",
+      "release_sha256": "f49280b58a8fc38d307bd49d3978ef20b7e68e0a98e4afba6e007e3214bf7f57",
+      "change_kind": "documentation_or_test_configuration"
+    },
+    {
+      "path": "generation_pipeline/docs/01_Bundle_Sampling_Algorithm.md",
+      "sha256": "d3e349d440e901bbed204dde6992915ea3cee8475a9ae3eb371a0a3716bf623c",
+      "release_path": "generation_pipeline/docs/01_Bundle_Sampling_Algorithm.md",
+      "release_sha256": "d3e349d440e901bbed204dde6992915ea3cee8475a9ae3eb371a0a3716bf623c",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/docs/02_Factual_Inventory_Algorithm.md",
+      "sha256": "8ccfe044f0802f3f8b760dfb0b9472e64d1d1f92e8b53057b376d0f0e5d4f6bc",
+      "release_path": "generation_pipeline/docs/02_Factual_Inventory_Algorithm.md",
+      "release_sha256": "8ccfe044f0802f3f8b760dfb0b9472e64d1d1f92e8b53057b376d0f0e5d4f6bc",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/docs/03_Entailed_Claim_Generation_Algorithm.md",
+      "sha256": "e3dad296941f7a933ae6cc4ac71a1297a6d36aec32c1896ba521f2d26e1d2536",
+      "release_path": "generation_pipeline/docs/03_Entailed_Claim_Generation_Algorithm.md",
+      "release_sha256": "5fd4444f2bbb5afc9017e8aba2a62b2ac3cf0e74dff68fe0733902272404a743",
+      "change_kind": "documentation_or_test_configuration"
+    },
+    {
+      "path": "generation_pipeline/docs/04_Refuted_Claim_Generation_Algorithm.md",
+      "sha256": "020497045ad941ec1bdb381c234a8646dd0d5daa3040540b66ad8d0507b0d566",
+      "release_path": "generation_pipeline/docs/04_Refuted_Claim_Generation_Algorithm.md",
+      "release_sha256": "020497045ad941ec1bdb381c234a8646dd0d5daa3040540b66ad8d0507b0d566",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/pytest.ini",
+      "sha256": "6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003",
+      "release_path": "generation_pipeline/pytest.ini",
+      "release_sha256": "6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/requirements.txt",
+      "sha256": "3c36c8ca0be95d4c6517a4f71d4893f0bb0ef3632b218c685212cddb8818d036",
+      "release_path": "generation_pipeline/requirements.txt",
+      "release_sha256": "3c36c8ca0be95d4c6517a4f71d4893f0bb0ef3632b218c685212cddb8818d036",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/SOURCE_MANIFEST.json",
+      "sha256": "9b24ad7b80a1c4cac31e09c6f54a8c2a3853e0603e5b7acb15b3da0c1d36602a",
+      "release_path": "generation_pipeline/sysclaim/SOURCE_MANIFEST.json",
+      "release_sha256": "ec2c1e2b08eba37e864fefa3a0d9f9957532831fc2e7bea0cc9b193764f33bcd",
+      "change_kind": "documentation_or_test_configuration"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/__init__.py",
+      "sha256": "4b4eef7c29a1e4dfa4c9e8b1dba71192017462fa71878648b2a309e5824d869a",
+      "release_path": "generation_pipeline/sysclaim/__init__.py",
+      "release_sha256": "5c2f95f6aa3e22b66785c74bf2b1bb5846da5da8e8f5e2eb46c982a49c716877",
+      "change_kind": "package_or_regression_test_adaptation"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/__main__.py",
+      "sha256": "f304baabd6082f26192697741671fddee0e207dc7810fe39d06aed34c1df3ea4",
+      "release_path": "generation_pipeline/sysclaim/__main__.py",
+      "release_sha256": "f304baabd6082f26192697741671fddee0e207dc7810fe39d06aed34c1df3ea4",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/entailed_claim_generator.py",
+      "sha256": "2ac6870f6bdd592742cd12bd083d34990635e75c856404c43e06177b3ec1580b",
+      "release_path": "generation_pipeline/sysclaim/entailed_claim_generator.py",
+      "release_sha256": "ed5357b76729d93ea5678d482099974004ad208a7bcbb70f78d6147e4e946256",
+      "change_kind": "unsupported_fragment_gate_and_fixed_packet_ablations"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/evidence_bundle_sampler.py",
+      "sha256": "1285f6a2b7295f1269814c24ded947935ffa1f5b7f0b0871240319d57c7c6b35",
+      "release_path": "generation_pipeline/sysclaim/evidence_bundle_sampler.py",
+      "release_sha256": "1285f6a2b7295f1269814c24ded947935ffa1f5b7f0b0871240319d57c7c6b35",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/examples/toy_paper/main.tex",
+      "sha256": "e33a5ade8f528e55eb71df85f512a1c9998adaf5d4c1b96851dce66602c02512",
+      "release_path": "generation_pipeline/sysclaim/examples/toy_paper/main.tex",
+      "release_sha256": "e33a5ade8f528e55eb71df85f512a1c9998adaf5d4c1b96851dce66602c02512",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/examples/toy_paper/sections/results.tex",
+      "sha256": "49a6aa7101a32184b97d45c58f4eee6e82627e0acf4d54310e9a25b818b5f0a5",
+      "release_path": "generation_pipeline/sysclaim/examples/toy_paper/sections/results.tex",
+      "release_sha256": "49a6aa7101a32184b97d45c58f4eee6e82627e0acf4d54310e9a25b818b5f0a5",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/examples/toy_paper/sections/setup.tex",
+      "sha256": "dbf9b364ad0a19a62ecf3bd9b5f76609663e22e058e842513bc301863c400836",
+      "release_path": "generation_pipeline/sysclaim/examples/toy_paper/sections/setup.tex",
+      "release_sha256": "dbf9b364ad0a19a62ecf3bd9b5f76609663e22e058e842513bc301863c400836",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/factual_inventory_extractor.py",
+      "sha256": "3f36ecf4e3228054c714f925403864ceff0a745b1c14ad010ee8c92cdab82137",
+      "release_path": "generation_pipeline/sysclaim/factual_inventory_extractor.py",
+      "release_sha256": "3f36ecf4e3228054c714f925403864ceff0a745b1c14ad010ee8c92cdab82137",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/latex_figure_table_extractor.py",
+      "sha256": "028cdda33d2ba138726ea996e2ccba789efbc90f5badafd51b473c8f2a350219",
+      "release_path": "generation_pipeline/sysclaim/latex_figure_table_extractor.py",
+      "release_sha256": "028cdda33d2ba138726ea996e2ccba789efbc90f5badafd51b473c8f2a350219",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/latex_paper_flattener.py",
+      "sha256": "5fd2f025975e8076166feebb6902a6a126c1a080c59710953b2c8bf262eec208",
+      "release_path": "generation_pipeline/sysclaim/latex_paper_flattener.py",
+      "release_sha256": "5fd2f025975e8076166feebb6902a6a126c1a080c59710953b2c8bf262eec208",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/refuted_claim_generator.py",
+      "sha256": "9816b54138cebcd2bb0b56488d4cafa729a3e50b11e627d916f5a610be72ff7f",
+      "release_path": "generation_pipeline/sysclaim/refuted_claim_generator.py",
+      "release_sha256": "9816b54138cebcd2bb0b56488d4cafa729a3e50b11e627d916f5a610be72ff7f",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/sysclaim_demo.py",
+      "sha256": "257812634f8ed97e8df2b094be64d882d7799724709521e1631d0339e6d325d7",
+      "release_path": "generation_pipeline/sysclaim/sysclaim_demo.py",
+      "release_sha256": "257812634f8ed97e8df2b094be64d882d7799724709521e1631d0339e6d325d7",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/sysclaim_pipeline.py",
+      "sha256": "03459e8d60968f6d77a872ddfec89072402b03fe707df3ca09a75725a2f5af26",
+      "release_path": "generation_pipeline/sysclaim/sysclaim_pipeline.py",
+      "release_sha256": "de35e95dc783c876a2d6ebf466308ddc2f357f507ffa6ce47dfd1ca77884047b",
+      "change_kind": "truthful_execution_provenance_and_claim_pair_integrity"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/sysclaim_tex_adapter.py",
+      "sha256": "33135030835a1a72e735e2ce125ef55b053fd12cd3a8b74445d4d06f99998513",
+      "release_path": "generation_pipeline/sysclaim/sysclaim_tex_adapter.py",
+      "release_sha256": "33135030835a1a72e735e2ce125ef55b053fd12cd3a8b74445d4d06f99998513",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/sysclaim/upstream_SOURCE_MANIFEST.json",
+      "sha256": "f34ee14b84249ec0068c740d05eda4b59567dcfcca52c7bf8032b4a790f1bea0",
+      "release_path": "generation_pipeline/sysclaim/upstream_SOURCE_MANIFEST.json",
+      "release_sha256": "f34ee14b84249ec0068c740d05eda4b59567dcfcca52c7bf8032b4a790f1bea0",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "generation_pipeline/tests/conftest.py",
+      "sha256": "97521f2fef4dff156e09d05f46b3268f632ab25e0e544e60811df4ebb4b27e42",
+      "change_kind": "added_verification_or_development_support"
+    },
+    {
+      "path": "generation_pipeline/tests/test_entailed_evidence_checks.py",
+      "sha256": "d853e1897993bb0f2f4cbae15ccfa0d16203d4f64938b78d902ca230bb9017f6",
+      "change_kind": "added_verification_or_development_support"
+    },
+    {
+      "path": "generation_pipeline/tests/test_sysclaim_data_generation.py",
+      "sha256": "568cb65946c7d93262575eb8363b4d69fa48f9aa5d3b68f161765ee08bc825a1",
+      "release_path": "generation_pipeline/tests/test_sysclaim_data_generation.py",
+      "release_sha256": "2be253c1891ce70596f117fbf8a4e0b74a7cf9542c5fa6d3a76106ab151341cb",
+      "change_kind": "package_or_regression_test_adaptation"
+    },
+    {
+      "path": "generation_pipeline/tests/test_sysclaim_rendering.py",
+      "sha256": "8a1ba24400b4604ef8250417dba11cbf560ca62ac59f00a84bd438cb5c90c4aa",
+      "release_path": "generation_pipeline/tests/test_sysclaim_rendering.py",
+      "release_sha256": "8a1ba24400b4604ef8250417dba11cbf560ca62ac59f00a84bd438cb5c90c4aa",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/.env.example",
+      "sha256": "d8bb7096d57a72df60d6e1f6b6a68720da977cf96c4db8aeef390c434f846e35",
+      "release_path": "harness_optimization/.env.example",
+      "release_sha256": "d8bb7096d57a72df60d6e1f6b6a68720da977cf96c4db8aeef390c434f846e35",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/.gitignore",
+      "sha256": "9fe8176f83a014432a32a58a08ed03eaf3c5637268da0a4fd1f37e7772326d21",
+      "release_path": "harness_optimization/.gitignore",
+      "release_sha256": "9fe8176f83a014432a32a58a08ed03eaf3c5637268da0a4fd1f37e7772326d21",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/README.md",
+      "sha256": "28d917a319edb4de4cdb799cc101b643373b30c7654525559ac56ac30f98af6d",
+      "release_path": "harness_optimization/README.md",
+      "release_sha256": "41dd9f6fc4b779b2f5137f0a3c1a73e152d40c86783f8c861ecbe8b801e81235",
+      "change_kind": "documentation_or_test_configuration"
+    },
+    {
+      "path": "harness_optimization/assets/sciver-code-meta-harness-workflow.png",
+      "sha256": "a1f64f65abbf86708f04efec4fc9f16bd0a38c197c8f078db815978255a599ed",
+      "release_path": "harness_optimization/assets/sciver-code-meta-harness-workflow.png",
+      "release_sha256": "a1f64f65abbf86708f04efec4fc9f16bd0a38c197c8f078db815978255a599ed",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/candidates/baseline/harness.py",
+      "sha256": "4578ffc4516e79adde91b9b206efe76bd08619a52b33bc575cf07b8807e4a98f",
+      "release_path": "harness_optimization/candidates/baseline/harness.py",
+      "release_sha256": "4578ffc4516e79adde91b9b206efe76bd08619a52b33bc575cf07b8807e4a98f",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/candidates/baseline/metadata.json",
+      "sha256": "c3c2ab160f90fbc74af5ae6463ead561aeee1f858b1c9fcf489a19e79082a00d",
+      "release_path": "harness_optimization/candidates/baseline/metadata.json",
+      "release_sha256": "c3c2ab160f90fbc74af5ae6463ead561aeee1f858b1c9fcf489a19e79082a00d",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/__init__.py",
+      "sha256": "7a20164ec29f8a799b2ad253daec88eeb5d9ac5f0c6af476834a0353bcc1bd27",
+      "release_path": "harness_optimization/meta_harness/__init__.py",
+      "release_sha256": "7a20164ec29f8a799b2ad253daec88eeb5d9ac5f0c6af476834a0353bcc1bd27",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/__main__.py",
+      "sha256": "b223c7d980403bd1dea770c928d209718f22ee9f62911ba7ab22600332ae104c",
+      "release_path": "harness_optimization/meta_harness/__main__.py",
+      "release_sha256": "b223c7d980403bd1dea770c928d209718f22ee9f62911ba7ab22600332ae104c",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/_candidate_worker.py",
+      "sha256": "589a74ecbc10396693e152f021c616c8b6e0d77a01b422da2ed4193b3aebdcec",
+      "release_path": "harness_optimization/meta_harness/_candidate_worker.py",
+      "release_sha256": "589a74ecbc10396693e152f021c616c8b6e0d77a01b422da2ed4193b3aebdcec",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/baseline.py",
+      "sha256": "36f2053d93a9b002aaa593b64a7249799a14271f70dd16270e5d8d220750b465",
+      "release_path": "harness_optimization/meta_harness/baseline.py",
+      "release_sha256": "36f2053d93a9b002aaa593b64a7249799a14271f70dd16270e5d8d220750b465",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/cli.py",
+      "sha256": "820498e4f82bb75ceaa1608d89468e8b5dc30a915daac1a2c02f684901a1e4dc",
+      "release_path": "harness_optimization/meta_harness/cli.py",
+      "release_sha256": "820498e4f82bb75ceaa1608d89468e8b5dc30a915daac1a2c02f684901a1e4dc",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/config.py",
+      "sha256": "172c4e0ff5b25dc48c4b25bc91799f322eb8ab7cdfed9eddccdb99b23b09c08a",
+      "release_path": "harness_optimization/meta_harness/config.py",
+      "release_sha256": "172c4e0ff5b25dc48c4b25bc91799f322eb8ab7cdfed9eddccdb99b23b09c08a",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/contracts.py",
+      "sha256": "5113f1ff88ed62bf38dc40f751c68889f37c1a98237d0d12f445845536017641",
+      "release_path": "harness_optimization/meta_harness/contracts.py",
+      "release_sha256": "5113f1ff88ed62bf38dc40f751c68889f37c1a98237d0d12f445845536017641",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/data.py",
+      "sha256": "a19782f2158ddb794425c1e0dfaad07a0da69ffc0c15d36bb3f82153d832b542",
+      "release_path": "harness_optimization/meta_harness/data.py",
+      "release_sha256": "a19782f2158ddb794425c1e0dfaad07a0da69ffc0c15d36bb3f82153d832b542",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/data_workflow.py",
+      "sha256": "45599cea68b95aee1b0117a87e7e21322c0c1103dead807c72efc9d7fede57fb",
+      "release_path": "harness_optimization/meta_harness/data_workflow.py",
+      "release_sha256": "45599cea68b95aee1b0117a87e7e21322c0c1103dead807c72efc9d7fede57fb",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/dataset_normalization.py",
+      "sha256": "3dea944c519edca16c29fc059d397de580d33f6e6a6fa802fca5d156dd3c2733",
+      "release_path": "harness_optimization/meta_harness/dataset_normalization.py",
+      "release_sha256": "3dea944c519edca16c29fc059d397de580d33f6e6a6fa802fca5d156dd3c2733",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/evaluation.py",
+      "sha256": "e6e28c3e6319d0239cd3dd1270fa5eb3722574a03b54d8d04253b46aa4de53cc",
+      "release_path": "harness_optimization/meta_harness/evaluation.py",
+      "release_sha256": "e6e28c3e6319d0239cd3dd1270fa5eb3722574a03b54d8d04253b46aa4de53cc",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/evaluation_state.py",
+      "sha256": "e74c7403eeb0e75c28d49e1c8229d560d973f2772e3a6d7292401bc6f6814813",
+      "release_path": "harness_optimization/meta_harness/evaluation_state.py",
+      "release_sha256": "e74c7403eeb0e75c28d49e1c8229d560d973f2772e3a6d7292401bc6f6814813",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/experience.py",
+      "sha256": "4ac86064efe1f271f70bdc85a3161320dcc116f58e9192dfb43c2421134dacbd",
+      "release_path": "harness_optimization/meta_harness/experience.py",
+      "release_sha256": "4ac86064efe1f271f70bdc85a3161320dcc116f58e9192dfb43c2421134dacbd",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/final.py",
+      "sha256": "d0dff8a5be61f760af51a5d0cf883aec119c5a553a276a04a028bc399aca8039",
+      "release_path": "harness_optimization/meta_harness/final.py",
+      "release_sha256": "d0dff8a5be61f760af51a5d0cf883aec119c5a553a276a04a028bc399aca8039",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/metrics.py",
+      "sha256": "77d63fe008794174f7d87379562d97c165a725511c17f29e0f4cb87096b0ba51",
+      "release_path": "harness_optimization/meta_harness/metrics.py",
+      "release_sha256": "77d63fe008794174f7d87379562d97c165a725511c17f29e0f4cb87096b0ba51",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/proposal_schema.json",
+      "sha256": "fb183450ce56e5e34e721157c3721dbed22f4e07fda5ee1dbceadeee0b4edd4d",
+      "release_path": "harness_optimization/meta_harness/proposal_schema.json",
+      "release_sha256": "fb183450ce56e5e34e721157c3721dbed22f4e07fda5ee1dbceadeee0b4edd4d",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/proposer.py",
+      "sha256": "c7d278378d3f5bddc24826f44964d5c0b743720a209aa448cb188b360ab55058",
+      "release_path": "harness_optimization/meta_harness/proposer.py",
+      "release_sha256": "c7d278378d3f5bddc24826f44964d5c0b743720a209aa448cb188b360ab55058",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/proposer_instructions.md",
+      "sha256": "607b5ba18eff4e2c999f3ed39635ad2f639d08fbf84a3e880c5fbaeae5f74421",
+      "release_path": "harness_optimization/meta_harness/proposer_instructions.md",
+      "release_sha256": "607b5ba18eff4e2c999f3ed39635ad2f639d08fbf84a3e880c5fbaeae5f74421",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/protocols/experiment1.json",
+      "sha256": "e0c0702d0796905c2e712469ca34506859457c3aa0de3e079f8ec6b3eb5dc1d6",
+      "release_path": "harness_optimization/meta_harness/protocols/experiment1.json",
+      "release_sha256": "e0c0702d0796905c2e712469ca34506859457c3aa0de3e079f8ec6b3eb5dc1d6",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/protocols/experiment2.json",
+      "sha256": "2c5e9898839c2235ee64f894280fe427f8ee8baf24a0d9ce1519ac533f37e8aa",
+      "release_path": "harness_optimization/meta_harness/protocols/experiment2.json",
+      "release_sha256": "2c5e9898839c2235ee64f894280fe427f8ee8baf24a0d9ce1519ac533f37e8aa",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/protocols/generic.json",
+      "sha256": "0ba320eada37d1c1db653f81ce776c6842b18fa41e2bfe080d59cc1b5fbc9010",
+      "release_path": "harness_optimization/meta_harness/protocols/generic.json",
+      "release_sha256": "0ba320eada37d1c1db653f81ce776c6842b18fa41e2bfe080d59cc1b5fbc9010",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/protocols/test.json",
+      "sha256": "f80623b5b32836281e9be2d8f423817dc8cda703203754e73002b21f74b14718",
+      "release_path": "harness_optimization/meta_harness/protocols/test.json",
+      "release_sha256": "f80623b5b32836281e9be2d8f423817dc8cda703203754e73002b21f74b14718",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/ranking.py",
+      "sha256": "750e0792b138c762492f5c802186323726409ee50544435f3aa1961516b740b0",
+      "release_path": "harness_optimization/meta_harness/ranking.py",
+      "release_sha256": "750e0792b138c762492f5c802186323726409ee50544435f3aa1961516b740b0",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/resolver.py",
+      "sha256": "a2b19a3c0fee57ce30cb1ff61135a8e53e034e9d8f82cc22378fa395986bd5c2",
+      "release_path": "harness_optimization/meta_harness/resolver.py",
+      "release_sha256": "a2b19a3c0fee57ce30cb1ff61135a8e53e034e9d8f82cc22378fa395986bd5c2",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/sandbox.py",
+      "sha256": "d28e3f866f3dea581a0bcdd87557eb755f3006a02053a9bcacca8bb1e26a6488",
+      "release_path": "harness_optimization/meta_harness/sandbox.py",
+      "release_sha256": "d28e3f866f3dea581a0bcdd87557eb755f3006a02053a9bcacca8bb1e26a6488",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/search.py",
+      "sha256": "6af6b5170f1f204b49ada6a3c99cc7f8f1ec0079a87c2ca38a140bb0fab77a7c",
+      "release_path": "harness_optimization/meta_harness/search.py",
+      "release_sha256": "6af6b5170f1f204b49ada6a3c99cc7f8f1ec0079a87c2ca38a140bb0fab77a7c",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/search_candidates.py",
+      "sha256": "cf9b9c7f81d40694e25c8717393bccbd5d4dd530cb879ffa6286290e6d201d03",
+      "release_path": "harness_optimization/meta_harness/search_candidates.py",
+      "release_sha256": "cf9b9c7f81d40694e25c8717393bccbd5d4dd530cb879ffa6286290e6d201d03",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/search_state.py",
+      "sha256": "2aac02d71f49196177f30e4596a990a49e84f0bec24e5561440bc68f722e4534",
+      "release_path": "harness_optimization/meta_harness/search_state.py",
+      "release_sha256": "2aac02d71f49196177f30e4596a990a49e84f0bec24e5561440bc68f722e4534",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/solver.py",
+      "sha256": "6d3fc602d2319b0c2e92dedfe1eaa4cfab6d345efc938221e6f60f7b034940fc",
+      "release_path": "harness_optimization/meta_harness/solver.py",
+      "release_sha256": "072658eddc0d0ef283ede0280d64ec77e644d4470789477483fedae604ecd930",
+      "change_kind": "reject_incomplete_refused_or_malformed_completions"
+    },
+    {
+      "path": "harness_optimization/meta_harness/stage_runs.py",
+      "sha256": "167321410ce9e6d1225533249b67dfebd3db621426bc15d734cc7450c6f213f7",
+      "release_path": "harness_optimization/meta_harness/stage_runs.py",
+      "release_sha256": "167321410ce9e6d1225533249b67dfebd3db621426bc15d734cc7450c6f213f7",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/meta_harness/validation.py",
+      "sha256": "55b1b98415fcc6f8dbfdc7cda8bebd449e299caa82fb0425aa15bc6e8c9cae65",
+      "release_path": "harness_optimization/meta_harness/validation.py",
+      "release_sha256": "55b1b98415fcc6f8dbfdc7cda8bebd449e299caa82fb0425aa15bc6e8c9cae65",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/pytest.ini",
+      "sha256": "1b603c533165034ba60b0a4f51f65535de0e2e26f03c415dd1d56defb2cb1a0c",
+      "release_path": "harness_optimization/pytest.ini",
+      "release_sha256": "1b603c533165034ba60b0a4f51f65535de0e2e26f03c415dd1d56defb2cb1a0c",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/requirements.txt",
+      "sha256": "302511ad0b9593a42e1ee38ce5baa5654ca8d7e23129e85d5e1ec5e05f647d16",
+      "release_path": "harness_optimization/requirements.txt",
+      "release_sha256": "302511ad0b9593a42e1ee38ce5baa5654ca8d7e23129e85d5e1ec5e05f647d16",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/scripts/normalize_sciver_dataset.py",
+      "sha256": "c31c15d78ecdd88f08a8230529c60e6862f4f776853541f8b0b34c4075a4cbe5",
+      "release_path": "harness_optimization/scripts/normalize_sciver_dataset.py",
+      "release_sha256": "c31c15d78ecdd88f08a8230529c60e6862f4f776853541f8b0b34c4075a4cbe5",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/scripts/reference_proposer.py",
+      "sha256": "b8a2bee0847fbd50ac66f610af0a6011ee002c78f91c9cf6476604126dd8f4d2",
+      "release_path": "harness_optimization/scripts/reference_proposer.py",
+      "release_sha256": "b8a2bee0847fbd50ac66f610af0a6011ee002c78f91c9cf6476604126dd8f4d2",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/scripts/verify_release.py",
+      "sha256": "b5c49db999d52c97477e764a948f533f6051a2c8d699b622b4dc536037aa26dd",
+      "change_kind": "added_verification_or_development_support"
+    },
+    {
+      "path": "harness_optimization/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "release_path": "harness_optimization/tests/__init__.py",
+      "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/tests/conftest.py",
+      "sha256": "cb5c4008dc2e367ab06df376728cd8057cd5707184752f8f8a3f051ce9c8ce4b",
+      "release_path": "harness_optimization/tests/conftest.py",
+      "release_sha256": "cb5c4008dc2e367ab06df376728cd8057cd5707184752f8f8a3f051ce9c8ce4b",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/tests/fixtures/meta_harness/synthetic.py",
+      "sha256": "7d6c7dc619e587530d69dcb3e95cafc64b4903ec9fce46b59d842ad1a7d5294b",
+      "release_path": "harness_optimization/tests/fixtures/meta_harness/synthetic.py",
+      "release_sha256": "7d6c7dc619e587530d69dcb3e95cafc64b4903ec9fce46b59d842ad1a7d5294b",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/tests/test_artifact_regressions.py",
+      "sha256": "9948798c2d66915f8aa8c500063e394a69ea09a9652642eb16ffaebc689ec294",
+      "release_path": "harness_optimization/tests/test_artifact_regressions.py",
+      "release_sha256": "9948798c2d66915f8aa8c500063e394a69ea09a9652642eb16ffaebc689ec294",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/tests/test_candidate_interface.py",
+      "sha256": "6f349b24fae3bee9681929f9bcc926923b2bbfa7db0690058718e5f1f0e3aa60",
+      "release_path": "harness_optimization/tests/test_candidate_interface.py",
+      "release_sha256": "6f349b24fae3bee9681929f9bcc926923b2bbfa7db0690058718e5f1f0e3aa60",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/tests/test_cli.py",
+      "sha256": "3bbabd3a7366db9288d707bfb497a09d44b58815c415c7f02fc1302e9a953c08",
+      "release_path": "harness_optimization/tests/test_cli.py",
+      "release_sha256": "3bbabd3a7366db9288d707bfb497a09d44b58815c415c7f02fc1302e9a953c08",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/tests/test_contracts.py",
+      "sha256": "4e5e82c4ba800547d68bb8533071dd0b8d1b0d3776a639a7a3f87a527ffd6770",
+      "release_path": "harness_optimization/tests/test_contracts.py",
+      "release_sha256": "4e5e82c4ba800547d68bb8533071dd0b8d1b0d3776a639a7a3f87a527ffd6770",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/tests/test_data_workflow.py",
+      "sha256": "f719fee95b6b4348cf82e935fb2124ff726456e3a69ef10cbbffae374661a551",
+      "release_path": "harness_optimization/tests/test_data_workflow.py",
+      "release_sha256": "f719fee95b6b4348cf82e935fb2124ff726456e3a69ef10cbbffae374661a551",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/tests/test_dataset_normalization.py",
+      "sha256": "5d88b3db63638dc05476cb0fddfff300e029da2b7661fc34546fa10a2d830e84",
+      "release_path": "harness_optimization/tests/test_dataset_normalization.py",
+      "release_sha256": "5d88b3db63638dc05476cb0fddfff300e029da2b7661fc34546fa10a2d830e84",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/tests/test_evaluation.py",
+      "sha256": "32d1530f640c2c495a5fc0d1b1f9b5d286d2d64cfb7e0f641248e51bd45d7e1a",
+      "release_path": "harness_optimization/tests/test_evaluation.py",
+      "release_sha256": "32d1530f640c2c495a5fc0d1b1f9b5d286d2d64cfb7e0f641248e51bd45d7e1a",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/tests/test_sandbox.py",
+      "sha256": "cf404569c8cfb2451d441f0068f06e34a776fd056b3d40190d4f2fcc115a7d1f",
+      "release_path": "harness_optimization/tests/test_sandbox.py",
+      "release_sha256": "cf404569c8cfb2451d441f0068f06e34a776fd056b3d40190d4f2fcc115a7d1f",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/tests/test_search_final.py",
+      "sha256": "899ba6a4bdafa637fad906042f99b7386bcdf02db82bf45443b191d29d4ee742",
+      "release_path": "harness_optimization/tests/test_search_final.py",
+      "release_sha256": "899ba6a4bdafa637fad906042f99b7386bcdf02db82bf45443b191d29d4ee742",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "harness_optimization/tests/test_transport.py",
+      "sha256": "07a46cbe49fa58fffca94efe2e467de693c9b224027899c8f73b146d6841f9e6",
+      "release_path": "harness_optimization/tests/test_transport.py",
+      "release_sha256": "4229652cf3822c56af1f05e5436df61f069f48226a56f02040ae2c9cdb363b08",
+      "change_kind": "package_or_regression_test_adaptation"
+    },
+    {
+      "path": "harness_optimization/tests/test_validation_structure.py",
+      "sha256": "9725f434ec3aed7ab13d1505f9725dbc545926d2c8f635f2d056d008cc446df2",
+      "release_path": "harness_optimization/tests/test_validation_structure.py",
+      "release_sha256": "9725f434ec3aed7ab13d1505f9725dbc545926d2c8f635f2d056d008cc446df2",
+      "change_kind": "unchanged"
+    },
+    {
+      "path": "pytest.ini",
+      "sha256": "279a3a3d79259f78daa27bc725333726166e3a3c9bb9b4354592eadeb38163a3",
+      "change_kind": "added_verification_or_development_support"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "d55ebc2ba2da7a4a1dd357fea3e505dfaae4943f24e76117df312a2ad3b6c970",
+      "change_kind": "added_verification_or_development_support"
+    }
+  ]
+}

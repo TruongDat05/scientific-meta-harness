@@ -1,12 +1,12 @@
 {
-  "integration": "meta_harness.data_generation",
+  "integration": "sysclaim",
   "source_bundle": "SySClaim",
   "source_manifest": "upstream_SOURCE_MANIFEST.json",
   "source_manifest_sha256": "f34ee14b84249ec0068c740d05eda4b59567dcfcca52c7bf8032b4a790f1bea0",
-  "integration_version": "0.1.0",
+  "integration_version": "0.2.0",
   "adaptation": {
-    "type": "import_relocation_only",
-    "description": "Original top-level intra-bundle imports were changed to package-relative imports; stage algorithms, public names, validation gates, and result schemas were not rewritten."
+    "type": "package_relocation_and_declared_correctness_fixes",
+    "description": "Upstream stages are retained, with local entailed validation/ablation fixes and runner provenance/pair-assembly checks. Changes are explicitly listed per module; this is not an import-only integration."
   },
   "modules": [
     {
@@ -14,51 +14,67 @@
       "destination": "latex_paper_flattener.py",
       "source_sha256": "5fd2f025975e8076166feebb6902a6a126c1a080c59710953b2c8bf262eec208",
       "integrated_sha256": "5fd2f025975e8076166feebb6902a6a126c1a080c59710953b2c8bf262eec208",
-      "algorithm_changed": false
+      "algorithm_changed": false,
+      "release_sha256": "5fd2f025975e8076166feebb6902a6a126c1a080c59710953b2c8bf262eec208"
     },
     {
       "source": "latex_figure_table_extractor.py",
       "destination": "latex_figure_table_extractor.py",
       "source_sha256": "028cdda33d2ba138726ea996e2ccba789efbc90f5badafd51b473c8f2a350219",
       "integrated_sha256": "028cdda33d2ba138726ea996e2ccba789efbc90f5badafd51b473c8f2a350219",
-      "algorithm_changed": false
+      "algorithm_changed": false,
+      "release_sha256": "028cdda33d2ba138726ea996e2ccba789efbc90f5badafd51b473c8f2a350219"
     },
     {
       "source": "evidence_bundle_sampler.py",
       "destination": "evidence_bundle_sampler.py",
       "source_sha256": "1285f6a2b7295f1269814c24ded947935ffa1f5b7f0b0871240319d57c7c6b35",
       "integrated_sha256": "1285f6a2b7295f1269814c24ded947935ffa1f5b7f0b0871240319d57c7c6b35",
-      "algorithm_changed": false
+      "algorithm_changed": false,
+      "release_sha256": "1285f6a2b7295f1269814c24ded947935ffa1f5b7f0b0871240319d57c7c6b35"
     },
     {
       "source": "factual_inventory_extractor.py",
       "destination": "factual_inventory_extractor.py",
       "source_sha256": "3f36ecf4e3228054c714f925403864ceff0a745b1c14ad010ee8c92cdab82137",
       "integrated_sha256": "3f36ecf4e3228054c714f925403864ceff0a745b1c14ad010ee8c92cdab82137",
-      "algorithm_changed": false
+      "algorithm_changed": false,
+      "release_sha256": "3f36ecf4e3228054c714f925403864ceff0a745b1c14ad010ee8c92cdab82137"
     },
     {
       "source": "entailed_claim_generator.py",
       "destination": "entailed_claim_generator.py",
       "source_sha256": "76e68b44d189ca8753e59fba1c6cd0363b59056638a047cab8ebcd5600cc4455",
-      "integrated_sha256": "ed5357b76729d93ea5678d482099974004ad208a7bcbb70f78d6147e4e946256",
-      "algorithm_changed": false,
-      "relocation_only": true
+      "integrated_sha256": "2ac6870f6bdd592742cd12bd083d34990635e75c856404c43e06177b3ec1580b",
+      "algorithm_changed": true,
+      "release_sha256": "ed5357b76729d93ea5678d482099974004ad208a7bcbb70f78d6147e4e946256",
+      "local_changes": [
+        "Reject nonempty unsupported_fragments even when the four full-evidence verdicts pass.",
+        "Freeze full evidence excerpts and bytes; perform pure-deletion ablations without reallocating text.",
+        "Use local version 2.1.0+sysclaim.1 to distinguish the corrected generator."
+      ]
     },
     {
       "source": "refuted_claim_generator.py",
       "destination": "refuted_claim_generator.py",
       "source_sha256": "9816b54138cebcd2bb0b56488d4cafa729a3e50b11e627d916f5a610be72ff7f",
       "integrated_sha256": "9816b54138cebcd2bb0b56488d4cafa729a3e50b11e627d916f5a610be72ff7f",
-      "algorithm_changed": false
+      "algorithm_changed": false,
+      "release_sha256": "9816b54138cebcd2bb0b56488d4cafa729a3e50b11e627d916f5a610be72ff7f"
     },
     {
       "source": "sysclaim_pipeline.py",
       "destination": "sysclaim_pipeline.py",
       "source_sha256": "5045e56dc8f1b1a0b840eff56ab0064082a2761d7491e1217fe9c5bdf711bb78",
-      "integrated_sha256": "de35e95dc783c876a2d6ebf466308ddc2f357f507ffa6ce47dfd1ca77884047b",
+      "integrated_sha256": "03459e8d60968f6d77a872ddfec89072402b03fe707df3ca09a75725a2f5af26",
       "algorithm_changed": false,
-      "relocation_only": true
+      "release_sha256": "de35e95dc783c876a2d6ebf466308ddc2f357f507ffa6ce47dfd1ca77884047b",
+      "local_changes": [
+        "Record effective client settings and redacted endpoint identity without serializing credentials.",
+        "Do not equate live mode with proven model inference; actual_model_inference can be null.",
+        "Pair only validated refuted claims with matching parent ID and reasoning type.",
+        "Use integration version 0.2.0."
+      ]
     },
     {
       "source": "sysclaim_demo.py",
@@ -66,25 +82,28 @@
       "source_sha256": "348fadf3ab5088808c07ca2361983a8cc99aca9623d6dd42c01273d322cfe386",
       "integrated_sha256": "257812634f8ed97e8df2b094be64d882d7799724709521e1631d0339e6d325d7",
       "algorithm_changed": false,
-      "relocation_only": true
+      "relocation_only": true,
+      "release_sha256": "257812634f8ed97e8df2b094be64d882d7799724709521e1631d0339e6d325d7"
     },
     {
       "source": "sysclaim_tex_adapter.py",
       "destination": "sysclaim_tex_adapter.py",
       "source_sha256": "33135030835a1a72e735e2ce125ef55b053fd12cd3a8b74445d4d06f99998513",
       "integrated_sha256": "33135030835a1a72e735e2ce125ef55b053fd12cd3a8b74445d4d06f99998513",
-      "algorithm_changed": false
+      "algorithm_changed": false,
+      "release_sha256": "33135030835a1a72e735e2ce125ef55b053fd12cd3a8b74445d4d06f99998513"
     }
   ],
   "non_code_assets": [
-    "docs/",
+    "../docs/",
     "examples/toy_paper/",
-    "requirements.txt",
-    "UPSTREAM_VERIFICATION.md"
+    "../requirements.txt",
+    "../UPSTREAM_VERIFICATION.md"
   ],
   "integration_documentation_changes": [
-    "requirements.txt reuses the repository Pillow pin and adds PyMuPDF; upstream pyproject.toml supports Pillow>=10",
-    "UPSTREAM_VERIFICATION.md adds an archival header; VERIFICATION.md documents current integration checks",
-    "README.md documents package imports, compiler requirements, live configuration, and output limitations"
+    "Standalone sysclaim package under generation_pipeline; independent harness_optimization workflow.",
+    "Algorithm documentation records local validation corrections and model-based evidence limitations.",
+    "README distinguishes supplied historical model/settings descriptions from verified settings.",
+    "VERIFICATION.md records current offline checks; UPSTREAM_VERIFICATION.md is archival only."
   ]
 }

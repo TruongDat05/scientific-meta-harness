@@ -9,11 +9,11 @@ from pathlib import Path
 
 import pytest
 
-from meta_harness.data_generation import PipelineConfig, prepare_project
-from meta_harness.data_generation import sysclaim_pipeline as pipeline
+from sysclaim import PipelineConfig, VLLMChatClient, prepare_project
+from sysclaim import sysclaim_pipeline as pipeline
 
 
-PACKAGE = Path(__file__).resolve().parents[1] / "meta_harness" / "data_generation"
+PACKAGE = Path(__file__).resolve().parents[1] / "sysclaim"
 TOY_PAPER = PACKAGE / "examples" / "toy_paper"
 
 
@@ -33,11 +33,17 @@ def test_source_manifest_binds_integrated_modules():
         assert path.is_file()
         assert hashlib.sha256(path.read_bytes()).hexdigest() == module["integrated_sha256"]
         assert upstream_hashes[module["source"]] == module["source_sha256"]
-        original = re.sub(
-            rf"(?m)^([ \t]*)from \.({internal_modules}) import ",
-            r"\1from \2 import ", path.read_text(encoding="utf-8"),
-        )
-        assert hashlib.sha256(original.encode("utf-8")).hexdigest() == module["source_sha256"]
+        if module.get("local_changes"):
+            # Correctness fixes are declared separately; their digest must not
+            # masquerade as an unchanged/import-only upstream implementation.
+            assert module["integrated_sha256"] != module["release_sha256"]
+            assert module["local_changes"]
+        else:
+            original = re.sub(
+                rf"(?m)^([ \t]*)from \.({internal_modules}) import ",
+                r"\1from \2 import ", path.read_text(encoding="utf-8"),
+            )
+            assert hashlib.sha256(original.encode("utf-8")).hexdigest() == module["source_sha256"]
 
 
 def test_prepare_project_isolated_copy_preserves_source(tmp_path):
@@ -62,10 +68,10 @@ def test_prepare_project_isolated_copy_preserves_source(tmp_path):
     } == source_hashes
 
 
-def test_data_generation_module_help_is_independent_from_meta_harness_cli():
+def test_module_help():
     result = subprocess.run(
-        [sys.executable, "-m", "meta_harness.data_generation", "--help"],
-        cwd=PACKAGE.parents[1],
+        [sys.executable, "-m", "sysclaim", "--help"],
+        cwd=PACKAGE.parent,
         capture_output=True,
         text=True,
         check=False,
@@ -116,10 +122,43 @@ def test_missing_live_configuration_fails_before_output(tmp_path, monkeypatch):
     assert not output.exists()
 
 
+def test_live_callback_with_no_bundles_does_not_claim_inference(tmp_path, monkeypatch):
+    def forbidden(payload):
+        raise AssertionError("No bundle should make a model request.")
+
+    client = VLLMChatClient(
+        endpoint="https://user:private-password@example.invalid/chat?token=private-query",
+        authorization_token="private-token", resolved_model="fixture-model",
+        requester=forbidden, temperature=0.2, top_p=0.9,
+    )
+    monkeypatch.setattr(pipeline, "flatten_latex_paper", lambda *a, **kw: (TOY_PAPER / "main.tex", {}))
+    monkeypatch.setattr(pipeline, "extract_latex_figures_and_tables", lambda *a, **kw: [])
+    monkeypatch.setattr(pipeline, "sample_evidence_bundles", lambda *a, **kw: ([], {}))
+
+    result = pipeline.run_pipeline(
+        TOY_PAPER, tmp_path / "run", text_client=client, vision_client=client,
+        config=PipelineConfig(engine="tectonic"),
+    )
+
+    assert result["execution_mode"] == "live"
+    assert result["actual_model_inference"] is False
+    assert result["inference_status"] == "no_model_stages"
+    saved = json.loads((tmp_path / "run" / "run_config.json").read_text())
+    metadata = saved["clients"]["text"]
+    assert metadata["transport"] == "callback"
+    assert metadata["model"] == "fixture-model"
+    assert metadata["temperature"] == 0.2
+    assert metadata["top_p"] == 0.9
+    assert len(metadata["endpoint_identity_sha256"]) == 64
+    for name in ("run_config.json", "pipeline_result.json"):
+        assert "private-" not in (tmp_path / "run" / name).read_text()
+
+
 def test_runner_retains_shortfalls_and_filters_failed_claims(tmp_path, monkeypatch):
     """Rejected parents must never reach refutation; failed negatives cannot form pairs."""
     parents = [
-        {"claim_id": "accepted", "label": "entailed", "validation": {"passed": True}},
+        {"claim_id": "accepted", "label": "entailed", "reasoning_type": "direct",
+         "validation": {"passed": True}},
         {"claim_id": "failed", "label": "entailed", "validation": {"passed": False}},
         {"claim_id": "wrong-label", "label": "refuted", "validation": {"passed": True}},
     ]
@@ -132,9 +171,14 @@ def test_runner_retains_shortfalls_and_filters_failed_claims(tmp_path, monkeypat
 
     def refute(bundle, inventory, parent, **kwargs):
         calls.append(parent["claim_id"])
+        valid = {"label": "refuted", "parent_claim_id": "accepted",
+                 "refutation_reasoning_type": "direct", "validation": {"passed": True}}
         return {"claims": [
-            {"claim_id": "negative-pass", "validation": {"passed": True}},
-            {"claim_id": "negative-fail", "validation": {"passed": False}},
+            {**valid, "claim_id": "negative-pass"},
+            {**valid, "claim_id": "negative-fail", "validation": {"passed": False}},
+            {**valid, "claim_id": "wrong-label", "label": "entailed"},
+            {**valid, "claim_id": "wrong-parent", "parent_claim_id": "different-parent"},
+            {**valid, "claim_id": "wrong-type", "refutation_reasoning_type": "parallel"},
         ], "shortfall": 1}
 
     monkeypatch.setattr(pipeline, "generate_refuted_claims", refute)
@@ -146,4 +190,7 @@ def test_runner_retains_shortfalls_and_filters_failed_claims(tmp_path, monkeypat
     assert len(result["claim_pairs"]) == 1
     assert result["claim_pairs"][0]["refuted"]["claim_id"] == "negative-pass"
     assert result["refuted_results"][0]["shortfall"] == 1
+    assert result["actual_model_inference"] is None
+    assert result["inference_status"] == "unverified"
+    assert result["client_provenance"]["vision"]["transport"] == "unknown"
     assert (tmp_path / "run" / "pipeline_result.json").is_file()

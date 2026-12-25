@@ -1,6 +1,6 @@
 # SySClaim — Entailed claims: algorithm and implementation
 
-Technical release documentation for `generate_entailed_claims()` in `entailed_claim_generator.py`, version **2.1.0**.
+Technical release documentation for `generate_entailed_claims()` in `entailed_claim_generator.py`, version **2.1.0+sysclaim.1** (upstream 2.1.0 with the validation corrections described below).
 
 ## 1. Objective and operating principle
 
@@ -202,7 +202,7 @@ Captions intentionally survive removal of their images. A caption stating the wh
 
 ### 13.1 Full-evidence verdict
 
-The verifier returns four constrained judgments. To proceed, `entailment`, `visual_needed`, and `reasoning_type_valid` must all be `yes`, while `conflict` must be `no`. Missing, invalid, uncertain, or unusable outputs fail closed. Later ablations are skipped after a full-evidence failure.
+The verifier returns four constrained judgments. To proceed, `entailment`, `visual_needed`, and `reasoning_type_valid` must all be `yes`, while `conflict` must be `no`. A nonempty legacy `unsupported_fragments` diagnostic also rejects the claim, even when the four verdicts otherwise pass. Missing, invalid, uncertain, or unusable verdicts fail closed. Later ablations are skipped after a full-evidence failure.
 
 ### 13.2 Text-only check
 
@@ -210,7 +210,7 @@ All images are removed while selected original text and captions remain. The red
 
 ### 13.3 Remove each substantive source
 
-With the default `run_source_ablations=True`, each declared substantive source is removed in turn. Every reduced packet must be insufficient for the complete claim. The first failed or uncertain removal stops remaining checks and records which sources were not tested.
+With the default `run_source_ablations=True`, each declared substantive source is removed in turn. The full packet's excerpts and image bytes are fixed before removal; a reduced packet only deletes evidence and never reallocates the surviving text excerpts. Every reduced packet must be insufficient for the complete claim. The first failed or uncertain removal stops remaining checks and records which sources were not tested.
 
 Image and caption are separate sources. Removing an image does not automatically remove its caption, which makes surviving caption shortcuts observable. Identical reduced packets can reuse an ablation result within that claim; the cache includes the claim, remaining evidence and image-byte hashes, and ignores only bookkeeping omission flags. It does not reuse semantic verdicts across different claims or runs.
 

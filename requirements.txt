@@ -1,4 +1,3 @@
-requests==2.34.2
-Pillow==11.3.0
-pytest==9.1.1
-tqdm==4.67.1
+# Optional combined environment. Each workflow also installs independently.
+-r harness_optimization/requirements.txt
+-r generation_pipeline/requirements.txt

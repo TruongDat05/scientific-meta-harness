@@ -1,7 +1,7 @@
-"""Six-stage SySClaim construction pipeline. Core stage implementations are reused.
+"""Six-stage SySClaim construction pipeline with explicit execution provenance.
 
 The runner works on an isolated project copy and checkpoints each finished stage.
-Core scientific gates and public result schemas are left intact.
+Model assessments are not human annotation or evidence of backend authenticity.
 """
 from __future__ import annotations
 
@@ -9,9 +9,11 @@ import json
 import os
 import shutil
 import tempfile
+import hashlib
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from .latex_paper_flattener import flatten_latex_paper
 from .latex_figure_table_extractor import extract_latex_figures_and_tables
@@ -20,7 +22,7 @@ from .factual_inventory_extractor import VLLMChatClient, extract_factual_invento
 from .entailed_claim_generator import generate_entailed_claims
 from .refuted_claim_generator import generate_refuted_claims
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["PipelineConfig", "run_pipeline", "clients_from_env", "prepare_project",
            "save_json", "flatten_latex_paper", "extract_latex_figures_and_tables",
            "sample_evidence_bundles", "extract_factual_inventory",
@@ -100,6 +102,32 @@ def clients_from_env() -> tuple[VLLMChatClient, VLLMChatClient]:
     return clients[0], clients[1]
 
 
+def _client_provenance(client: Any) -> dict[str, Any]:
+    """Record effective client settings without credentials or raw endpoint URLs.
+
+    A callback can contact a real model or return a fixture, so its presence does
+    not establish whether inference occurred. HTTP transport likewise records a
+    configured backend, not independent verification of that backend.
+    """
+    endpoint = getattr(client, "endpoint", None)
+    endpoint_digest = None
+    if isinstance(endpoint, str) and endpoint:
+        parsed = urlsplit(endpoint)
+        identity = (parsed.scheme.lower(), parsed.hostname, parsed.port, parsed.path)
+        endpoint_digest = hashlib.sha256(
+            json.dumps(identity, ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
+    requester = getattr(client, "requester", None)
+    transport = ("callback" if callable(requester) else
+                 "http" if isinstance(client, VLLMChatClient) else "unknown")
+    fields = ("model", "temperature", "top_p", "supports_images", "max_tokens",
+              "timeout", "retries")
+    settings = {name: getattr(client, name, None) for name in fields}
+    return {**settings, "transport": transport,
+            "endpoint_identity_sha256": endpoint_digest,
+            "backend_revision": None}
+
+
 def run_pipeline(
     paper_dir: str | Path, output_dir: str | Path, *,
     text_client: VLLMChatClient | None = None,
@@ -140,7 +168,13 @@ def run_pipeline(
         assert_toy_project(paper_dir)
     output = Path(output_dir).expanduser().resolve()
     project = prepare_project(paper_dir, output)
-    save_json(output / "run_config.json", {"mode": mode, "configuration": asdict(cfg)})
+    run_configuration = {"mode": mode, "configuration": asdict(cfg)}
+    if mode == "live":
+        run_configuration["clients"] = {
+            "text": _client_provenance(text_client),
+            "vision": _client_provenance(vision_client),
+        }
+    save_json(output / "run_config.json", run_configuration)
     flatten_options={"tectonic_compatible":cfg.engine=="tectonic",**cfg.flatten}
     flattened, structure = flatten_latex_paper(
         project, main_file=cfg.main_file, output_path=project / "flattened.tex",
@@ -158,6 +192,11 @@ def run_pipeline(
     if mode == "scripted_demo":
         from .sysclaim_demo import make_demo_clients
         text_client, vision_client = make_demo_clients(visuals)
+        run_configuration["clients"] = {
+            "text": _client_provenance(text_client),
+            "vision": _client_provenance(vision_client),
+        }
+        save_json(output / "run_config.json", run_configuration)
     sampling_visuals = [v for v in visuals if v["type"] in cfg.visual_types]
     bundles, sampling_report = sample_evidence_bundles(
         structure, sampling_visuals, **{**cfg.sampling, "return_report": True})
@@ -184,14 +223,24 @@ def run_pipeline(
             refuted_sets.append(negative)
             save_json(folder / f"06_refuted_{parent['claim_id']}.json", negative)
             for counterpart in negative["claims"]:
-                if counterpart.get("validation", {}).get("passed") is True:
+                if (counterpart.get("label") == "refuted"
+                        and counterpart.get("parent_claim_id") == parent["claim_id"]
+                        and counterpart.get("refutation_reasoning_type") == parent.get("reasoning_type")
+                        and counterpart.get("validation", {}).get("passed") is True):
                     pairs.append({"bundle_id": bundle["bundle_id"],
                                   "entailed": parent, "refuted": counterpart,
                                   "execution_mode": mode,
                                   "validation_basis": ("scripted_fixture" if mode == "scripted_demo"
-                                                       else "original_evidence_model_assessment")})
+                                                       else "configured_verifier_assessment")})
     result = {
-        "execution_mode": mode, "actual_model_inference": mode == "live",
+        "execution_mode": mode,
+        # Running live mode requests model processing, but callbacks, cached
+        # responses and a remote backend cannot be authenticated by this runner.
+        # null means unverified; it must never be reported as measured inference.
+        "actual_model_inference": False if mode == "scripted_demo" or not bundles else None,
+        "inference_status": ("scripted_fixture" if mode == "scripted_demo" else
+                             "no_model_stages" if not bundles else "unverified"),
+        "client_provenance": run_configuration["clients"],
         "output_dir": str(output), "structural_index": structure, "visuals": visuals,
         "bundles": bundles, "sampling_report": sampling_report,
         "inventories": inventories, "entailed_results": entailed_sets,

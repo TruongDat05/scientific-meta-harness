@@ -438,11 +438,17 @@ class DefaultHttpTransport:
         if not isinstance(choices, list) or not choices:
             return None
         first = choices[0]
-        message = first.get("message", {}) if isinstance(first, dict) else {}
+        if not isinstance(first, dict) or first.get("finish_reason") not in (None, "stop"):
+            return None
+        message = first.get("message")
+        if not isinstance(message, dict) or message.get("refusal"):
+            return None
         content = message.get("content")
         if isinstance(content, list):
-            parts = [p.get("text") for p in content if isinstance(p, dict) and p.get("type") == "text"]
-            content = "".join(str(x) for x in parts if x)
+            if any(not isinstance(part, dict) or part.get("type") != "text"
+                   or not isinstance(part.get("text"), str) for part in content):
+                return None
+            content = "".join(part["text"] for part in content)
         if not isinstance(content, str) or not content:
             return None
         return content

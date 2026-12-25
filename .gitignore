@@ -11,7 +11,12 @@ __pycache__/
 *.local.json
 
 runs/
-data/
+# Keep the data-access documentation tracked; ignore local dataset contents.
+/data/*
+!/data/README.md
+/harness_optimization/data
+/harness_optimization/runs
+/harness_optimization/private
 datasets/
 checkpoints/
 logs/

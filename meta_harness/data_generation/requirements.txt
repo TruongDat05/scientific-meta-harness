@@ -1,3 +1,0 @@
-# Reuse the repository's Pillow pin (upstream supports Pillow>=10).
--r ../../requirements.txt
-PyMuPDF==1.26.6
